@@ -76,6 +76,11 @@
   .vx-table tr.is-partial td{color:var(--vx-muted)}
   .vx-table tfoot th,.vx-table tfoot td{font-weight:700;color:#fff;border-top:1px solid var(--vx-line);border-bottom:0}
   .vx-foot{margin:24px 0 0;font-size:11.5px;color:var(--vx-muted)}
+  #retorno .vx-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:760px){#retorno .vx-kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+  .vx-def{margin-top:14px;font-size:12.5px;color:var(--vx-muted)}
+  .vx-def summary{cursor:pointer;color:var(--vx-fg);font-weight:600}
+  .vx-def ul{margin:8px 0 0;padding-left:18px;line-height:1.6}
   @media print{.vx-tabs,.vx-seg{display:none}.vx-tabpanel{display:block!important}.vx-tabpanel+.vx-tabpanel{break-before:page}}
 </style>
 </head>
@@ -91,6 +96,7 @@
     <button type="button" role="tab" class="vx-tab is-on" data-tab="consolidado" aria-selected="true">Consolidado</button>
     <button type="button" role="tab" class="vx-tab" data-tab="b2c" aria-selected="false">B2C</button>
     <button type="button" role="tab" class="vx-tab" data-tab="b2b" aria-selected="false">B2B</button>
+    <button type="button" role="tab" class="vx-tab" data-tab="retorno" aria-selected="false">Investimento × Retorno</button>
   </div>
 
   <section class="vx-tabpanel" id="consolidado" role="tabpanel">
@@ -143,6 +149,36 @@
       <p class="vx-note">Linha tracejada = média mensal do período (11 meses).</p>
     </div>
     <div class="vx-card vx-panel"><h2 class="vx-h" style="margin-bottom:10px">Mês a mês — B2B</h2><div class="vx-tablewrap" data-table="B2B"></div></div>
+  </section>
+
+  <section class="vx-tabpanel" id="retorno" role="tabpanel" hidden>
+    <p class="vx-lede" style="margin:0 0 16px">De janeiro a novembro, foram investidos <b data-r="midia.brl"></b> em mídia e <b data-r="fee.brl"></b> em fee. Cada R$ 1 em mídia trouxe <b data-r="roas.brl"></b> em faturamento, e o ROI com o fee incluído ficou em <b data-r="roi.pct"></b>.</p>
+    <div class="vx-kpis">
+      <div class="vx-card vx-kpi"><p class="vx-label">ROAS</p><span class="vx-big" data-r="roas.x"></span><p class="vx-sub">faturamento ÷ mídia · melhor mês <b data-r="melhor_mes.mes"></b> (<b data-r="melhor_roas.x"></b>)</p></div>
+      <div class="vx-card vx-kpi"><p class="vx-label">ROI</p><span class="vx-big" data-r="roi.pct"></span><p class="vx-sub">(faturamento − custo) ÷ custo · pior mês <b data-r="pior_mes.mes"></b> (<b data-r="pior_roi.pct"></b>)</p></div>
+      <div class="vx-card vx-kpi"><p class="vx-label">Investimento em mídia</p><span class="vx-big" data-r="midia.brl"></span><p class="vx-sub">média de <b data-r="media_midia.brl"></b> por mês</p></div>
+      <div class="vx-card vx-kpi"><p class="vx-label">Custo total (mídia + fee)</p><span class="vx-big" data-r="custo.brl"></span><p class="vx-sub">fee somado: <b data-r="fee.brl"></b></p></div>
+      <div class="vx-card vx-kpi"><p class="vx-label">Faturamento</p><span class="vx-big" data-r="receita.brl"></span><p class="vx-sub">sobra após custo: <b data-r="lucro.brl"></b></p></div>
+      <div class="vx-card vx-kpi"><p class="vx-label">Custo por venda</p><span class="vx-big" data-r="cac.brl"></span><p class="vx-sub">custo total ÷ vendas · retorno sobre custo <b data-r="roas_custo.x"></b></p></div>
+    </div>
+    <div class="vx-card vx-panel">
+      <div class="vx-head">
+        <div><h2 class="vx-h">Retorno mês a mês</h2><p class="vx-hsub">Passe o mouse ou toque num mês para ver o detalhe.</p></div>
+        <div class="vx-seg vx-seg-roi"><button type="button" class="is-on" aria-pressed="true" data-metric="roas">ROAS</button><button type="button" aria-pressed="false" data-metric="roi">ROI</button><button type="button" aria-pressed="false" data-metric="invest">Faturamento × Investimento</button></div>
+      </div>
+      <ul class="vx-legend"><li><i style="background:var(--vx-red)"></i>Faturamento</li><li><i style="background:var(--vx-pink)"></i>Mídia</li><li><i style="background:var(--vx-soft)"></i>Fee</li></ul>
+      <div class="vx-chart vx-roichart"></div>
+      <p class="vx-note">Em ROAS e ROI, a linha tracejada é o valor do ano (jan–nov). A legenda vale para a visão Faturamento × Investimento.</p>
+    </div>
+    <div class="vx-card vx-panel"><h2 class="vx-h" style="margin-bottom:10px">Investimento e retorno por mês</h2><div class="vx-tablewrap" data-rtable></div>
+      <details class="vx-def"><summary>Como os números foram calculados</summary><ul>
+        <li>ROAS = faturamento ÷ investimento em mídia.</li>
+        <li>ROI = (faturamento − mídia − fee) ÷ (mídia + fee).</li>
+        <li>O fee de R$ 2.500 foi considerado mensal, nos 11 meses.</li>
+        <li>O ROI usa o faturamento, não o lucro: não desconta custo do produto, impostos nem comissões. O retorno real sobre o lucro é menor.</li>
+        <li>Abril e junho somam Google Ads e Meta Ads; nos outros meses foi informado só o total investido.</li>
+      </ul></details>
+    </div>
   </section>
 
   <p class="vx-foot">Dados informados por segmento, de janeiro a novembro de 2026. Ticket médio = faturamento ÷ número de vendas.</p>
@@ -212,7 +248,7 @@ document.querySelectorAll("[data-kpis]").forEach(box => {
 });
 
 // ---- Seletores de métrica ----
-document.querySelectorAll(".vx-seg").forEach(g => {
+document.querySelectorAll(".vx-seg:not(.vx-seg-roi)").forEach(g => {
   const s = g.dataset.seg;
   [["receita","Faturamento"],["vendas","Vendas"],["ticket","Ticket médio"]].forEach(([k,l]) => {
     const b = document.createElement("button");
@@ -395,9 +431,129 @@ function drawDonut(el){
   svg.append("text").attr("class","vx-dc-l").attr("text-anchor","middle").attr("dy","1.7em").text(k==="receita"?"faturamento":"vendas");
 }
 
+
+// ---- Investimento × Retorno ----
+const INVEST = [
+  {mes:"Jan", midia:7877.53, fee:2500},
+  {mes:"Fev", midia:8372.70, fee:2500},
+  {mes:"Mar", midia:8488.80, fee:2500},
+  {mes:"Abr", midia:9766.21, google_ads:8448.49, meta_ads:1317.72, fee:2500},
+  {mes:"Mai", midia:8424.54, fee:2500},
+  {mes:"Jun", midia:7690.56, google_ads:7636.55, meta_ads:54.01, fee:2500},
+  {mes:"Jul", midia:6962.38, fee:2500},
+  {mes:"Ago", midia:6952.74, fee:2500},
+  {mes:"Set", midia:7336.95, fee:2500},
+  {mes:"Out", midia:8036.96, fee:2500},
+  {mes:"Nov", midia:6890.53, fee:2500}
+];
+const DEC2 = new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt2 = (v,f) => f==="x" ? DEC2.format(v)+"x" : fmt(v,f);
+metric.ROI = "roas";
+const RET = INVEST.filter(i => MENSAL.some(r => r.mes===i.mes)).map(i => {
+  const v = MENSAL.find(r => r.mes===i.mes);
+  const rec = v.total_receita, n = v.total_vendas, c = i.midia + i.fee;
+  return {...i, custo:r2(c), receita:rec, vendas:n, roas:r2(rec/i.midia), roas_custo:r2(rec/c), roi:Math.round((rec-c)/c*1000)/10, cac:r2(c/n)};
+});
+const RT = (() => {
+  const M = d3.sum(RET, r=>r.midia), F = d3.sum(RET, r=>r.fee), R = d3.sum(RET, r=>r.receita), N = d3.sum(RET, r=>r.vendas), C = M+F;
+  const best = d3.greatest(RET, r=>r.roas), worst = d3.least(RET, r=>r.roi);
+  return {midia:r2(M), fee:r2(F), custo:r2(C), receita:r2(R), vendas:N, lucro:r2(R-C), roas:r2(R/M), roas_custo:r2(R/C), roi:Math.round((R-C)/C*1000)/10, cac:r2(C/N),
+    media_midia:r2(M/RET.length), melhor_mes:best.mes, melhor_roas:best.roas, pior_mes:worst.mes, pior_roi:worst.roi};
+})();
+document.querySelectorAll("[data-r]").forEach(el => { const [f,t] = el.dataset.r.split("."); el.textContent = fmt2(RT[f], t); });
+(() => {
+  const w = document.querySelector("[data-rtable]"); if (!w) return;
+  const cols = [["mes","Mês"],["midia","Mídia","brl"],["fee","Fee","brl"],["custo","Custo total","brl"],["receita","Faturamento","brl"],["roas","ROAS","x",1],["roi","ROI","pct"],["cac","Custo/venda","brl"]];
+  const mx = d3.max(RET, r=>r.roas);
+  const th = cols.map(c => `<th${c[2]?' class="num"':''}>${c[1]}</th>`).join("");
+  const body = RET.map(r => "<tr>" + cols.map(c => {
+    if (c[0]==="mes") return `<td>${r.mes}</td>`;
+    const p = c[3] ? Math.round(r[c[0]]/mx*100) : 0;
+    const st = p ? ` style="background-image:linear-gradient(90deg, rgba(227,20,47,.30) ${p}%, transparent ${p}%)"` : "";
+    return `<td class="num"${st}>${fmt2(r[c[0]],c[2])}</td>`;
+  }).join("") + "</tr>").join("");
+  const foot = `<tr><th scope="row">Total</th>` + cols.slice(1).map(c => `<td class="num">${fmt2(RT[c[0]],c[2])}</td>`).join("") + "</tr>";
+  const table = document.createElement("table"); table.className = "vx-table";
+  table.innerHTML = `<thead><tr>${th}</tr></thead><tbody>${body}</tbody><tfoot>${foot}</tfoot>`;
+  w.appendChild(table);
+})();
+document.querySelectorAll(".vx-seg-roi button").forEach(b => b.addEventListener("click", () => {
+  metric.ROI = b.dataset.metric;
+  document.querySelectorAll(".vx-seg-roi button").forEach(x => { x.classList.toggle("is-on", x===b); x.setAttribute("aria-pressed", x===b); });
+  drawCharts();
+}));
+
+function drawRoi(el){
+  const m0 = metric.ROI, rows = RET, invest = m0==="invest";
+  const W = Math.max(280, el.clientWidth || 600), narrow = W < 560, H = narrow ? 270 : 340;
+  const fShort = m0==="roas" ? v=>DEC1.format(v)+"x" : m0==="roi" ? v=>INT.format(v)+"%" : v=>"R$ "+short(v);
+  const yMax = invest ? d3.max(rows, r => Math.max(r.receita, r.custo)) : d3.max(rows, r => r[m0]);
+  const m = {top: narrow?14:28, right:14, bottom:30, left:40};
+  const nome = {roas:"ROAS", roi:"ROI", invest:"faturamento e investimento"}[m0];
+  const svg = d3.create("svg").attr("width",W).attr("height",H).attr("role","img").attr("aria-label",`Evolução mensal de ${nome}, janeiro a novembro de 2026`);
+  const tip = document.createElement("div"); tip.className = "vx-tip";
+  el.replaceChildren(svg.node(), tip);
+  const y = d3.scaleLinear().domain([0, yMax*1.12]).nice().range([H-m.bottom, m.top]);
+  const nt = narrow ? 4 : 5;
+  const grid = svg.append("g").attr("class","vx-gridl");
+  const gy = svg.append("g").attr("class","vx-axis").call(d3.axisLeft(y).ticks(nt).tickFormat(fShort).tickSize(0));
+  gy.select(".domain").remove();
+  let mw = 0; gy.selectAll("text").each(function(){ mw = Math.max(mw, this.getComputedTextLength()); });
+  m.left = Math.ceil(mw) + 16; gy.attr("transform", `translate(${m.left-8},0)`);
+  grid.selectAll("line").data(y.ticks(nt)).join("line").attr("x1",m.left).attr("x2",W-m.right).attr("y1",v=>y(v)).attr("y2",v=>y(v));
+  const x = d3.scaleBand().domain(rows.map(r=>r.mes)).range([m.left, W-m.right]).padding(narrow?0.2:0.28);
+  const off = (x.step()-x.bandwidth())/2, cx = r => x(r.mes)+x.bandwidth()/2;
+  const hl = svg.append("rect").attr("class","vx-hl").attr("y",m.top-8).attr("height",H-m.bottom-m.top+8).attr("width",x.step()).attr("rx",4).style("opacity",0);
+  const gx = svg.append("g").attr("class","vx-axis").attr("transform",`translate(0,${H-m.bottom})`).call(d3.axisBottom(x).tickSize(0).tickPadding(10));
+  gx.select(".domain").attr("class","vx-base");
+  const lg = svg.append("defs").append("linearGradient").attr("id","vxg-roi").attr("x1",0).attr("x2",0).attr("y1",0).attr("y2",1);
+  lg.append("stop").attr("offset","0%").attr("stop-color","#ff3b5c"); lg.append("stop").attr("offset","100%").attr("stop-color","#7a0a1a");
+  if (invest){
+    const sub = d3.scaleBand().domain(["rec","cus"]).range([0, x.bandwidth()]).padding(0.12);
+    const g = svg.append("g").attr("class","vx-bars");
+    g.selectAll("rect.rec").data(rows).join("rect").attr("class","rec").attr("x",r=>x(r.mes)+sub("rec")).attr("width",sub.bandwidth()).attr("y",r=>y(r.receita)).attr("height",r=>Math.max(0,y(0)-y(r.receita))).attr("rx",2).style("fill","var(--vx-red)");
+    g.selectAll("rect.mid").data(rows).join("rect").attr("class","mid").attr("x",r=>x(r.mes)+sub("cus")).attr("width",sub.bandwidth()).attr("y",r=>y(r.midia)).attr("height",r=>Math.max(0,y(0)-y(r.midia))).style("fill","var(--vx-pink)");
+    g.selectAll("rect.fee").data(rows).join("rect").attr("class","fee").attr("x",r=>x(r.mes)+sub("cus")).attr("width",sub.bandwidth()).attr("y",r=>y(r.custo)).attr("height",r=>Math.max(0,y(r.midia)-y(r.custo))).style("fill","var(--vx-soft)");
+  } else {
+    svg.append("g").attr("class","vx-bars").selectAll("rect").data(rows).join("rect").attr("x",r=>x(r.mes)).attr("width",x.bandwidth()).attr("y",r=>y(r[m0])).attr("height",r=>Math.max(0,y(0)-y(r[m0]))).attr("rx",3).style("fill","url(#vxg-roi)");
+    const ref = RT[m0];
+    svg.append("line").attr("class","vx-avg").attr("x1",m.left).attr("x2",W-m.right).attr("y1",y(ref)).attr("y2",y(ref));
+    const al = svg.append("text").attr("class","vx-avgl").attr("x",m.left+4).attr("y",y(ref)-6).text("ano "+(m0==="roas"?DEC2.format(ref)+"x":DEC1.format(ref)+"%"));
+    const ab = al.node().getBBox();
+    if (!narrow){
+      const vl = svg.append("g").selectAll("text").data(rows).join("text").attr("class","vx-vlab").attr("x",cx).attr("y",r=>y(r[m0])-6).attr("text-anchor","middle")
+        .text(r => m0==="roas" ? DEC1.format(r.roas)+"x" : INT.format(r.roi)+"%");
+      let mwl = 0; vl.each(function(){ mwl = Math.max(mwl, this.getComputedTextLength()); });
+      if (mwl > x.step()-4) vl.remove();
+      else vl.each(function(){ const b = this.getBBox(); if (b.x < ab.x+ab.width+2 && b.x+b.width > ab.x-2 && b.y < ab.y+ab.height+2 && b.y+b.height > ab.y-2) this.remove(); });
+    }
+  }
+  const show = (ev, r) => {
+    tip.replaceChildren();
+    const h = document.createElement("div"); h.className = "vx-tip-h"; h.textContent = MES[r.mes]+" de 2026"; tip.appendChild(h);
+    tipRow(tip,"Faturamento",BRL.format(r.receita),"var(--vx-red)");
+    tipRow(tip,"Mídia",BRL.format(r.midia),"var(--vx-pink)");
+    if (r.google_ads != null) tipRow(tip,"  Google Ads",BRL.format(r.google_ads));
+    if (r.meta_ads != null) tipRow(tip,"  Meta Ads",BRL.format(r.meta_ads));
+    tipRow(tip,"Fee",BRL.format(r.fee),"var(--vx-soft)");
+    tipRow(tip,"Custo total",BRL.format(r.custo));
+    tipRow(tip,"ROAS",DEC2.format(r.roas)+"x");
+    tipRow(tip,"ROI",DEC1.format(r.roi)+"%");
+    tipRow(tip,"Custo por venda",BRL.format(r.cac));
+    tip.style.opacity = 1;
+    const tw = tip.offsetWidth, c = cx(r); let left = c + x.bandwidth()/2 + 10;
+    if (left + tw > W) left = c - x.bandwidth()/2 - 10 - tw;
+    tip.style.left = Math.max(4, Math.min(left, W-tw-4)) + "px"; tip.style.top = m.top + "px";
+    hl.attr("x", x(r.mes)-off).style("opacity",1);
+  };
+  svg.append("g").selectAll("rect").data(rows).join("rect").attr("x",r=>x(r.mes)-off).attr("width",x.step()).attr("y",m.top-8).attr("height",H-m.bottom-m.top+8)
+    .style("fill","transparent").style("cursor","pointer").on("pointerenter",show).on("pointermove",show).on("pointerleave",()=>{ tip.style.opacity = 0; hl.style("opacity",0); });
+}
+
 function drawCharts(){
-  document.querySelectorAll(".vx-tabpanel:not([hidden]) .vx-chart").forEach(drawChart);
+  document.querySelectorAll(".vx-tabpanel:not([hidden]) .vx-chart:not(.vx-roichart)").forEach(drawChart);
   document.querySelectorAll(".vx-tabpanel:not([hidden]) .vx-donut").forEach(drawDonut);
+  document.querySelectorAll(".vx-tabpanel:not([hidden]) .vx-roichart").forEach(drawRoi);
 }
 
 // ---- Abas ----
