@@ -152,10 +152,10 @@
   </section>
 
   <section class="vx-tabpanel" id="retorno" role="tabpanel" hidden>
-    <p class="vx-lede" style="margin:0 0 16px">De janeiro a novembro, foram investidos <b data-r="midia.brl"></b> em mídia e <b data-r="fee.brl"></b> em fee. Cada R$ 1 em mídia trouxe <b data-r="roas.brl"></b> em faturamento, e o ROI com o fee incluído ficou em <b data-r="roi.pct"></b>.</p>
+    <p class="vx-lede" style="margin:0 0 16px">De janeiro a novembro, foram investidos <b data-r="midia.brl"></b> em mídia e <b data-r="fee.brl"></b> em fee. Cada R$ 1 em mídia trouxe <b data-r="roas.brl"></b> em faturamento, e o ROI com o fee incluído ficou em <b data-r="roi.n2"></b>.</p>
     <div class="vx-kpis">
       <div class="vx-card vx-kpi"><p class="vx-label">ROAS</p><span class="vx-big" data-r="roas.x"></span><p class="vx-sub">faturamento ÷ mídia · melhor mês <b data-r="melhor_mes.mes"></b> (<b data-r="melhor_roas.x"></b>)</p></div>
-      <div class="vx-card vx-kpi"><p class="vx-label">ROI</p><span class="vx-big" data-r="roi.pct"></span><p class="vx-sub">(faturamento − custo) ÷ custo · pior mês <b data-r="pior_mes.mes"></b> (<b data-r="pior_roi.pct"></b>)</p></div>
+      <div class="vx-card vx-kpi"><p class="vx-label">ROI</p><span class="vx-big" data-r="roi.n2"></span><p class="vx-sub">(faturamento − custo) ÷ custo · pior mês <b data-r="pior_mes.mes"></b> (<b data-r="pior_roi.n2"></b>)</p></div>
       <div class="vx-card vx-kpi"><p class="vx-label">Investimento em mídia</p><span class="vx-big" data-r="midia.brl"></span><p class="vx-sub">média de <b data-r="media_midia.brl"></b> por mês</p></div>
       <div class="vx-card vx-kpi"><p class="vx-label">Custo total (mídia + fee)</p><span class="vx-big" data-r="custo.brl"></span><p class="vx-sub">fee somado: <b data-r="fee.brl"></b></p></div>
       <div class="vx-card vx-kpi"><p class="vx-label">Faturamento</p><span class="vx-big" data-r="receita.brl"></span><p class="vx-sub">sobra após custo: <b data-r="lucro.brl"></b></p></div>
@@ -447,23 +447,23 @@ const INVEST = [
   {mes:"Nov", midia:6890.53, fee:2500}
 ];
 const DEC2 = new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const fmt2 = (v,f) => f==="x" ? DEC2.format(v)+"x" : fmt(v,f);
+const fmt2 = (v,f) => f==="x" ? DEC2.format(v)+"x" : f==="n2" ? DEC2.format(v) : fmt(v,f);
 metric.ROI = "roas";
 const RET = INVEST.filter(i => MENSAL.some(r => r.mes===i.mes)).map(i => {
   const v = MENSAL.find(r => r.mes===i.mes);
   const rec = v.total_receita, n = v.total_vendas, c = i.midia + i.fee;
-  return {...i, custo:r2(c), receita:rec, vendas:n, roas:r2(rec/i.midia), roas_custo:r2(rec/c), roi:Math.round((rec-c)/c*1000)/10, cac:r2(c/n)};
+  return {...i, custo:r2(c), receita:rec, vendas:n, roas:r2(rec/i.midia), roas_custo:r2(rec/c), roi:r2((rec-c)/c), cac:r2(c/n)};
 });
 const RT = (() => {
   const M = d3.sum(RET, r=>r.midia), F = d3.sum(RET, r=>r.fee), R = d3.sum(RET, r=>r.receita), N = d3.sum(RET, r=>r.vendas), C = M+F;
   const best = d3.greatest(RET, r=>r.roas), worst = d3.least(RET, r=>r.roi);
-  return {midia:r2(M), fee:r2(F), custo:r2(C), receita:r2(R), vendas:N, lucro:r2(R-C), roas:r2(R/M), roas_custo:r2(R/C), roi:Math.round((R-C)/C*1000)/10, cac:r2(C/N),
+  return {midia:r2(M), fee:r2(F), custo:r2(C), receita:r2(R), vendas:N, lucro:r2(R-C), roas:r2(R/M), roas_custo:r2(R/C), roi:r2((R-C)/C), cac:r2(C/N),
     media_midia:r2(M/RET.length), melhor_mes:best.mes, melhor_roas:best.roas, pior_mes:worst.mes, pior_roi:worst.roi};
 })();
 document.querySelectorAll("[data-r]").forEach(el => { const [f,t] = el.dataset.r.split("."); el.textContent = fmt2(RT[f], t); });
 (() => {
   const w = document.querySelector("[data-rtable]"); if (!w) return;
-  const cols = [["mes","Mês"],["midia","Mídia","brl"],["fee","Fee","brl"],["custo","Custo total","brl"],["receita","Faturamento","brl"],["roas","ROAS","x",1],["roi","ROI","pct"],["cac","Custo/venda","brl"]];
+  const cols = [["mes","Mês"],["midia","Mídia","brl"],["fee","Fee","brl"],["custo","Custo total","brl"],["receita","Faturamento","brl"],["roas","ROAS","x",1],["roi","ROI","n2"],["cac","Custo/venda","brl"]];
   const mx = d3.max(RET, r=>r.roas);
   const th = cols.map(c => `<th${c[2]?' class="num"':''}>${c[1]}</th>`).join("");
   const body = RET.map(r => "<tr>" + cols.map(c => {
@@ -486,7 +486,7 @@ document.querySelectorAll(".vx-seg-roi button").forEach(b => b.addEventListener(
 function drawRoi(el){
   const m0 = metric.ROI, rows = RET, invest = m0==="invest";
   const W = Math.max(280, el.clientWidth || 600), narrow = W < 560, H = narrow ? 270 : 340;
-  const fShort = m0==="roas" ? v=>DEC1.format(v)+"x" : m0==="roi" ? v=>INT.format(v)+"%" : v=>"R$ "+short(v);
+  const fShort = m0==="roas" ? v=>DEC1.format(v)+"x" : m0==="roi" ? v=>DEC1.format(v) : v=>"R$ "+short(v);
   const yMax = invest ? d3.max(rows, r => Math.max(r.receita, r.custo)) : d3.max(rows, r => r[m0]);
   const m = {top: narrow?14:28, right:14, bottom:30, left:40};
   const nome = {roas:"ROAS", roi:"ROI", invest:"faturamento e investimento"}[m0];
@@ -518,11 +518,11 @@ function drawRoi(el){
     svg.append("g").attr("class","vx-bars").selectAll("rect").data(rows).join("rect").attr("x",r=>x(r.mes)).attr("width",x.bandwidth()).attr("y",r=>y(r[m0])).attr("height",r=>Math.max(0,y(0)-y(r[m0]))).attr("rx",3).style("fill","url(#vxg-roi)");
     const ref = RT[m0];
     svg.append("line").attr("class","vx-avg").attr("x1",m.left).attr("x2",W-m.right).attr("y1",y(ref)).attr("y2",y(ref));
-    const al = svg.append("text").attr("class","vx-avgl").attr("x",m.left+4).attr("y",y(ref)-6).text("ano "+(m0==="roas"?DEC2.format(ref)+"x":DEC1.format(ref)+"%"));
+    const al = svg.append("text").attr("class","vx-avgl").attr("x",m.left+4).attr("y",y(ref)-6).text("ano "+(m0==="roas"?DEC2.format(ref)+"x":DEC2.format(ref)));
     const ab = al.node().getBBox();
     if (!narrow){
       const vl = svg.append("g").selectAll("text").data(rows).join("text").attr("class","vx-vlab").attr("x",cx).attr("y",r=>y(r[m0])-6).attr("text-anchor","middle")
-        .text(r => m0==="roas" ? DEC1.format(r.roas)+"x" : INT.format(r.roi)+"%");
+        .text(r => m0==="roas" ? DEC1.format(r.roas)+"x" : DEC1.format(r.roi));
       let mwl = 0; vl.each(function(){ mwl = Math.max(mwl, this.getComputedTextLength()); });
       if (mwl > x.step()-4) vl.remove();
       else vl.each(function(){ const b = this.getBBox(); if (b.x < ab.x+ab.width+2 && b.x+b.width > ab.x-2 && b.y < ab.y+ab.height+2 && b.y+b.height > ab.y-2) this.remove(); });
@@ -538,7 +538,7 @@ function drawRoi(el){
     tipRow(tip,"Fee",BRL.format(r.fee),"var(--vx-soft)");
     tipRow(tip,"Custo total",BRL.format(r.custo));
     tipRow(tip,"ROAS",DEC2.format(r.roas)+"x");
-    tipRow(tip,"ROI",DEC1.format(r.roi)+"%");
+    tipRow(tip,"ROI",DEC2.format(r.roi));
     tipRow(tip,"Custo por venda",BRL.format(r.cac));
     tip.style.opacity = 1;
     const tw = tip.offsetWidth, c = cx(r); let left = c + x.bandwidth()/2 + 10;
