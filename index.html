@@ -89,7 +89,7 @@
   <header>
     <p class="vx-eyebrow">Painel comercial · 2026</p>
     <h1 class="vx-title">Vendas 2026 — B2B · B2C</h1>
-    <p class="vx-lede">De janeiro a novembro, o consolidado soma <b data-k="Consolidado.receita.brl"></b> em <b data-k="Consolidado.vendas.int"></b> vendas. O B2B responde por <b data-k="B2B.share_receita.pct"></b> do faturamento e <b data-k="B2B.share_vendas.pct"></b> das vendas, com ticket médio de <b data-k="B2B.ticket.brl"></b>, contra <b data-k="B2C.ticket.brl"></b> no B2C.</p>
+    <p class="vx-lede">De janeiro a 17 de dezembro, o consolidado soma <b data-k="Consolidado.receita.brl"></b> em <b data-k="Consolidado.vendas.int"></b> vendas. O B2B responde por <b data-k="B2B.share_receita.pct"></b> do faturamento e <b data-k="B2B.share_vendas.pct"></b> das vendas, com ticket médio de <b data-k="B2B.ticket.brl"></b>, contra <b data-k="B2C.ticket.brl"></b> no B2C.</p>
   </header>
 
   <div class="vx-tabs" role="tablist" aria-label="Segmento">
@@ -109,7 +109,7 @@
         </div>
         <ul class="vx-legend"><li><i style="background:var(--vx-red)"></i>B2C</li><li><i style="background:var(--vx-pink)"></i>B2B</li><li><i style="background:var(--vx-soft)"></i>Total (no ticket médio)</li></ul>
         <div class="vx-chart" data-seg="Consolidado"></div>
-        <p class="vx-note">Linha tracejada = média mensal do período (11 meses).</p>
+        <p class="vx-note">* Dezembro parcial: 01 a 17/12/2026. Linha tracejada = média mensal do período (12 meses, com dezembro parcial).</p>
       </div>
       <div class="vx-card vx-panel">
         <h2 class="vx-h">Participação</h2>
@@ -133,7 +133,7 @@
         <div class="vx-seg" data-seg="B2C"></div>
       </div>
       <div class="vx-chart" data-seg="B2C"></div>
-      <p class="vx-note">Linha tracejada = média mensal do período (11 meses).</p>
+      <p class="vx-note">* Dezembro parcial: 01 a 17/12/2026. Linha tracejada = média mensal do período (12 meses, com dezembro parcial).</p>
     </div>
     <div class="vx-card vx-panel"><h2 class="vx-h" style="margin-bottom:10px">Mês a mês — B2C</h2><div class="vx-tablewrap" data-table="B2C"></div></div>
   </section>
@@ -146,13 +146,13 @@
         <div class="vx-seg" data-seg="B2B"></div>
       </div>
       <div class="vx-chart" data-seg="B2B"></div>
-      <p class="vx-note">Linha tracejada = média mensal do período (11 meses).</p>
+      <p class="vx-note">* Dezembro parcial: 01 a 17/12/2026. Linha tracejada = média mensal do período (12 meses, com dezembro parcial).</p>
     </div>
     <div class="vx-card vx-panel"><h2 class="vx-h" style="margin-bottom:10px">Mês a mês — B2B</h2><div class="vx-tablewrap" data-table="B2B"></div></div>
   </section>
 
   <section class="vx-tabpanel" id="retorno" role="tabpanel" hidden>
-    <p class="vx-lede" style="margin:0 0 16px">De janeiro a novembro, foram investidos <b data-r="midia.brl"></b> em mídia e <b data-r="fee.brl"></b> em fee. Cada R$ 1 em mídia trouxe <b data-r="roas.brl"></b> em faturamento, e o ROI com o fee incluído ficou em <b data-r="roi.n2"></b>.</p>
+    <p class="vx-lede" style="margin:0 0 16px">De janeiro a 17 de dezembro, foram investidos <b data-r="midia.brl"></b> em mídia e <b data-r="fee.brl"></b> em fee. Cada R$ 1 em mídia trouxe <b data-r="roas.brl"></b> em faturamento, e o ROI com o fee incluído ficou em <b data-r="roi.n2"></b>.</p>
     <div class="vx-kpis">
       <div class="vx-card vx-kpi"><p class="vx-label">ROAS</p><span class="vx-big" data-r="roas.x"></span><p class="vx-sub">faturamento ÷ mídia · melhor mês <b data-r="melhor_mes.mes"></b> (<b data-r="melhor_roas.x"></b>)</p></div>
       <div class="vx-card vx-kpi"><p class="vx-label">ROI</p><span class="vx-big" data-r="roi.n2"></span><p class="vx-sub">(faturamento − custo) ÷ custo · pior mês <b data-r="pior_mes.mes"></b> (<b data-r="pior_roi.n2"></b>)</p></div>
@@ -168,24 +168,24 @@
       </div>
       <ul class="vx-legend"><li><i style="background:var(--vx-red)"></i>Faturamento</li><li><i style="background:var(--vx-pink)"></i>Mídia</li><li><i style="background:var(--vx-soft)"></i>Fee</li></ul>
       <div class="vx-chart vx-roichart"></div>
-      <p class="vx-note">Em ROAS e ROI, a linha tracejada é o valor do ano (jan–nov). A legenda vale para a visão Faturamento × Investimento.</p>
+      <p class="vx-note">Em ROAS e ROI, a linha tracejada é o valor do ano (jan a 17/12). A legenda vale para a visão Faturamento × Investimento.</p>
     </div>
     <div class="vx-card vx-panel"><h2 class="vx-h" style="margin-bottom:10px">Investimento e retorno por mês</h2><div class="vx-tablewrap" data-rtable></div>
       <details class="vx-def"><summary>Como os números foram calculados</summary><ul>
         <li>ROAS = faturamento ÷ investimento em mídia.</li>
         <li>ROI = (faturamento − mídia − fee) ÷ (mídia + fee).</li>
-        <li>O fee de R$ 2.500 foi considerado mensal, nos 11 meses.</li>
+        <li>O fee de R$ 2.500 foi considerado mensal, nos 12 meses (dezembro ainda em andamento, com o fee cheio).</li>
         <li>O ROI usa o faturamento, não o lucro: não desconta custo do produto, impostos nem comissões. O retorno real sobre o lucro é menor.</li>
         <li>Abril e junho somam Google Ads e Meta Ads; nos outros meses foi informado só o total investido.</li>
       </ul></details>
     </div>
   </section>
 
-  <p class="vx-foot">Dados informados por segmento, de janeiro a novembro de 2026. Ticket médio = faturamento ÷ número de vendas.</p>
+  <p class="vx-foot">Dados informados por segmento, de janeiro a 17 de dezembro de 2026. Ticket médio = faturamento ÷ número de vendas.</p>
 </div></div>
 
 <script>
-// ---- Dados (fonte: vendas informadas por segmento, jan a novembro de 2026) ----
+// ---- Dados (fonte: vendas informadas por segmento, jan a 17/12/2026) ----
 const DADOS = [
   {mes:"Jan", b2c_vendas:181, b2c_receita:30618.10, b2b_vendas:41, b2b_receita:40886.19},
   {mes:"Fev", b2c_vendas:180, b2c_receita:25405.46, b2b_vendas:36, b2b_receita:12724.61},
@@ -197,13 +197,14 @@ const DADOS = [
   {mes:"Ago", b2c_vendas:224, b2c_receita:32455.59, b2b_vendas:15, b2b_receita:10924.66},
   {mes:"Set", b2c_vendas:145, b2c_receita:23464.29, b2b_vendas:42, b2b_receita:29918.94},
   {mes:"Out", b2c_vendas:166, b2c_receita:28805.64, b2b_vendas:29, b2b_receita:24669.36},
-  {mes:"Nov", b2c_vendas:159, b2c_receita:34581.24, b2b_vendas:34, b2b_receita:18094.70}
+  {mes:"Nov", b2c_vendas:159, b2c_receita:34581.24, b2b_vendas:34, b2b_receita:18094.70},
+  {mes:"Dez", b2c_vendas:91, b2c_receita:14878.21, b2b_vendas:4, b2b_receita:4006.08}
 ];
 
 const BRL = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
 const INT = new Intl.NumberFormat("pt-BR",{maximumFractionDigits:0});
 const DEC1 = new Intl.NumberFormat("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
-const MES = {Jan:"Janeiro",Fev:"Fevereiro",Mar:"Março",Abr:"Abril",Mai:"Maio",Jun:"Junho",Jul:"Julho",Ago:"Agosto",Set:"Setembro",Out:"Outubro",Nov:"Novembro"};
+const MES = {Jan:"Janeiro",Fev:"Fevereiro",Mar:"Março",Abr:"Abril",Mai:"Maio",Jun:"Junho",Jul:"Julho",Ago:"Agosto",Set:"Setembro",Out:"Outubro",Nov:"Novembro",Dez:"Dezembro"};
 const short = v => Math.abs(v) >= 1000 ? DEC1.format(v/1000) + " mil" : INT.format(v);
 const fmt = (v,f) => f==="brl"?BRL.format(v):f==="int"?INT.format(v):f==="dec1"?DEC1.format(v):f==="pct"?DEC1.format(v)+"%":f==="mes"?(MES[v]||v):String(v);
 const r2 = x => Math.round(x*100)/100;
@@ -280,8 +281,8 @@ document.querySelectorAll("[data-table]").forEach(w => {
   const table = document.createElement("table"); table.className = "vx-table";
   const th = cols.map(c => `<th${c[2]?' class="num"':''}>${c[1]}</th>`).join("");
   const mx = {}; cols.forEach(c => { if (c[3]) mx[c[0]] = d3.max(MENSAL, r => r[c[0]]); });
-  const body = MENSAL.map(r => `<tr${r.mes===""?' class="is-partial"':''}>` + cols.map(c => {
-    if (c[0]==="mes") return `<td>${r.mes===""?"Nov*":r.mes}</td>`;
+  const body = MENSAL.map(r => `<tr${r.mes==="Dez"?' class="is-partial"':''}>` + cols.map(c => {
+    if (c[0]==="mes") return `<td>${r.mes==="Dez"?"Dez*":r.mes}</td>`;
     const p = mx[c[0]] ? Math.round(r[c[0]]/mx[c[0]]*100) : 0;
     const st = p ? ` style="background-image:linear-gradient(90deg, rgba(227,20,47,.30) ${p}%, transparent ${p}%)"` : "";
     return `<td class="num"${st}>${fmt(r[c[0]],c[2])}</td>`;
@@ -313,7 +314,7 @@ function drawChart(el){
   const yMax = lines ? d3.max(rows, r => Math.max(r.b2c_ticket, r.b2b_ticket, r.total_ticket)) : d3.max(rows, val);
   const m = {top: narrow?14:28, right:14, bottom:30, left:40};
   const svg = d3.create("svg").attr("width",W).attr("height",H).attr("role","img")
-    .attr("aria-label",`Evolução mensal de ${nomeM} — ${s}, janeiro a novembro de 2026`);
+    .attr("aria-label",`Evolução mensal de ${nomeM} — ${s}, janeiro a 17 de dezembro de 2026`);
   const tip = document.createElement("div"); tip.className = "vx-tip";
   el.replaceChildren(svg.node(), tip);
   const y = d3.scaleLinear().domain([0, yMax*1.12]).nice().range([H-m.bottom, m.top]);
@@ -328,7 +329,7 @@ function drawChart(el){
   const off = (x.step()-x.bandwidth())/2, cx = r => x(r.mes)+x.bandwidth()/2;
   const hl = svg.append("rect").attr("class","vx-hl").attr("y",m.top-8).attr("height",H-m.bottom-m.top+8).attr("width",x.step()).attr("rx",4).style("opacity",0);
   const gx = svg.append("g").attr("class","vx-axis").attr("transform",`translate(0,${H-m.bottom})`)
-    .call(d3.axisBottom(x).tickSize(0).tickPadding(10).tickFormat(t => t===""?"Nov*":t));
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(10).tickFormat(t => t==="Dez"?"Dez*":t));
   gx.select(".domain").attr("class","vx-base");
   const gid = "vxg-"+s;
   const lg = svg.append("defs").append("linearGradient").attr("id",gid).attr("x1",0).attr("x2",0).attr("y1",0).attr("y2",1);
@@ -341,7 +342,7 @@ function drawChart(el){
     svg.append("g").attr("class","vx-bars").selectAll("g").data(st).join("g").style("fill",(d,i)=>cols[i])
       .selectAll("rect").data(d=>d).join("rect")
       .attr("x",p=>x(p.data.mes)).attr("width",x.bandwidth()).attr("y",p=>y(p[1])).attr("height",p=>Math.max(0,y(p[0])-y(p[1])))
-      .style("opacity",p=>p.data.mes===""?0.6:1);
+      .style("opacity",p=>p.data.mes==="Dez"?0.6:1);
     topOf = r => r["total_"+m0];
   } else if (lines){
     [{k:"b2c_ticket",c:"var(--vx-red2)"},{k:"b2b_ticket",c:"var(--vx-pink)"},{k:"total_ticket",c:"var(--vx-soft)"}].forEach(sr => {
@@ -353,7 +354,7 @@ function drawChart(el){
   } else {
     svg.append("g").attr("class","vx-bars").selectAll("rect").data(rows).join("rect")
       .attr("x",r=>x(r.mes)).attr("width",x.bandwidth()).attr("y",r=>y(val(r))).attr("height",r=>Math.max(0,y(0)-y(val(r))))
-      .attr("rx",3).style("fill",`url(#${gid})`).style("opacity",r=>r.mes===""?0.6:1);
+      .attr("rx",3).style("fill",`url(#${gid})`).style("opacity",r=>r.mes==="Dez"?0.6:1);
     topOf = val;
   }
   if (topOf){
@@ -374,7 +375,7 @@ function drawChart(el){
   const show = (ev, r) => {
     tip.replaceChildren();
     const h = document.createElement("div"); h.className = "vx-tip-h";
-    h.textContent = MES[r.mes] + (r.mes===""?"":"") + " de 2026"; tip.appendChild(h);
+    h.textContent = MES[r.mes] + (r.mes==="Dez"?" (até 17/12)":"") + " de 2026"; tip.appendChild(h);
     if (s==="Consolidado"){
       tipRow(tip,"Faturamento B2C",BRL.format(r.b2c_receita),"var(--vx-red)");
       tipRow(tip,"Faturamento B2B",BRL.format(r.b2b_receita),"var(--vx-pink)");
@@ -444,7 +445,8 @@ const INVEST = [
   {mes:"Ago", midia:6952.74, fee:2500},
   {mes:"Set", midia:7336.95, fee:2500},
   {mes:"Out", midia:8036.96, fee:2500},
-  {mes:"Nov", midia:6890.53, fee:2500}
+  {mes:"Nov", midia:6890.53, fee:2500},
+  {mes:"Dez", midia:3446.60, fee:2500}
 ];
 const DEC2 = new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt2 = (v,f) => f==="x" ? DEC2.format(v)+"x" : f==="n2" ? DEC2.format(v) : fmt(v,f);
@@ -490,7 +492,7 @@ function drawRoi(el){
   const yMax = invest ? d3.max(rows, r => Math.max(r.receita, r.custo)) : d3.max(rows, r => r[m0]);
   const m = {top: narrow?14:28, right:14, bottom:30, left:40};
   const nome = {roas:"ROAS", roi:"ROI", invest:"faturamento e investimento"}[m0];
-  const svg = d3.create("svg").attr("width",W).attr("height",H).attr("role","img").attr("aria-label",`Evolução mensal de ${nome}, janeiro a novembro de 2026`);
+  const svg = d3.create("svg").attr("width",W).attr("height",H).attr("role","img").attr("aria-label",`Evolução mensal de ${nome}, janeiro a 17 de dezembro de 2026`);
   const tip = document.createElement("div"); tip.className = "vx-tip";
   el.replaceChildren(svg.node(), tip);
   const y = d3.scaleLinear().domain([0, yMax*1.12]).nice().range([H-m.bottom, m.top]);
